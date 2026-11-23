@@ -1,17 +1,21 @@
 import Link from "next/link";
 import { StructuredData } from "@/components/site/StructuredData";
 import { Wave } from "@/components/site/Wave";
+import { APP_LINKS } from "@/lib/app-links";
 import { BUSINESS_FACTS } from "@/lib/brand";
 import { documentTitle, pageMetadata } from "@/lib/seo";
 
 // 2026-11-07 (App Store submission): the support page the App Store listing and the app's own "Help" link point to.
 // Every step matches the app as built: the 6-digit sign-in code (10 minutes, works once), Me -> Delete My Account,
 // the office's 30 days.
+// 2026-11-23 (Bruce: "Fix the privacy page"): the web app's new sign-in (app branch dina-asks-2026-11-18): the
+// I'm a Healthcare Professional door, email and password, Email Me a Code Instead, Forgot Password? (a 10-minute
+// link). Today's iPhone build keeps the emailed code until the next iPhone build. Publish with that app release.
 
 const PATH = "/support/";
 const TITLE = "Help";
 const DESCRIPTION =
-  "Help with the SMWS app from Simple Medical Workforce Solutions: signing in with your email code, applying, your shifts, and deleting your account.";
+  "Help with the SMWS app from Simple Medical Workforce Solutions: signing in with your password or an email code, applying, your shifts, and deleting your account.";
 
 export const metadata = pageMetadata({ path: PATH, title: TITLE, description: DESCRIPTION });
 
@@ -52,9 +56,18 @@ export default function SupportPage() {
         <div className="k-wrap-narrow flex flex-col gap-10">
           <Section title="Signing In">
             <p>
-              The app signs you in with your email, no password. Tap <strong>I Already Have an Account</strong>, enter your email
-              and tap <strong>Email Me a Sign-In Code</strong>. Type the 6-digit code from the email into the app. A code works
-              once and stops working after 10 minutes; tap <strong>Send a New Code</strong> for another.
+              <strong>On the web:</strong> on the{" "}
+              <a href={APP_LINKS.signIn} className={link}>
+                sign-in page
+              </a>
+              , tap <strong>I&apos;m a Healthcare Professional</strong> and type your email and password. No password yet? Tap{" "}
+              <strong>Email Me a Code Instead</strong>; once you&apos;re in, you can set one. Forgot it? Tap{" "}
+              <strong>Forgot Password?</strong> for an email link that works for 10 minutes.
+            </p>
+            <p>
+              <strong>In the iPhone app:</strong> tap <strong>I Already Have an Account</strong>, enter your email and tap{" "}
+              <strong>Email Me a Sign-In Code</strong>. Type the 6-digit code from the email into the app. A code works once and
+              stops working after 10 minutes; tap <strong>Send a New Code</strong> for another.
             </p>
             <p>No email? Check your spam folder, make sure it&apos;s the address you applied with, or call us.</p>
           </Section>

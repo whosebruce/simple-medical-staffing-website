@@ -10,6 +10,9 @@ import { documentTitle, pageMetadata } from "@/lib/seo";
 // Every practice statement matches the app as built (private repository): what the forms and screens collect, the
 // providers it runs on, the in-app deletion request, no ads or tracking, no location, email only. Change it together
 // with the app.
+// 2026-11-23 (Bruce: "Fix the privacy page"): passwords, for the app's new sign-in (app branch dina-asks-2026-11-18).
+// A password is optional for professionals and asked of office staff; it is stored as a scrypt hash, never
+// sent by email; codes and Forgot Password links last 10 minutes. Publish together with that app release, not before.
 
 const PATH = "/privacy/";
 const TITLE = "Privacy Policy";
@@ -91,8 +94,8 @@ export default function PrivacyPage() {
                 pay rates and earnings, training, HR requests, messages from the office, and notes and ratings about shifts.
               </li>
               <li>
-                Sign-in and device information: sign-in sessions, the devices you sign in on, passkeys or authenticator apps you
-                set up, and, if you turn on notifications, your device&apos;s notification token.
+                Sign-in and device information: your password, if you set one, sign-in sessions, the devices you sign in on,
+                passkeys or authenticator apps you set up, and, if you turn on notifications, your device&apos;s notification token.
               </li>
               <li>Your choices, such as whether we may text you about open shifts and your notification settings.</li>
               <li>
@@ -110,7 +113,7 @@ export default function PrivacyPage() {
             <ul className="flex list-disc flex-col gap-2 pl-5">
               <li>To review your application and check your credentials.</li>
               <li>To offer, book and schedule shifts, record your time and pay you.</li>
-              <li>To send you sign-in codes and email about your application, shifts and account.</li>
+              <li>To send you sign-in codes, password links and email about your application, shifts and account.</li>
               <li>To contact you about a staffing request and to set up your facility as a customer.</li>
               <li>To keep accounts secure, prevent fraud and fix problems.</li>
               <li>To meet our legal, tax and healthcare staffing obligations.</li>
@@ -161,8 +164,9 @@ export default function PrivacyPage() {
 
           <Section title="How We Protect It">
             <p>
-              Information travels over encrypted connections. Sign-in codes expire after 10 minutes and work once, office staff
-              confirm sign-in with a second step, and only staff whose job needs your information can see it. Please don&apos;t
+              Information travels over encrypted connections. Passwords are stored scrambled, so no one can read them, and we
+              never send one by email. Sign-in codes expire after 10 minutes and work once, office staff confirm sign-in with a
+              second step, and only staff whose job needs your information can see it. Please don&apos;t
               send patient information, medical records, Social Security numbers or license images by ordinary email; upload
               documents in the app instead.
             </p>
