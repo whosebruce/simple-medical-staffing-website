@@ -264,15 +264,26 @@ export const REQUIREMENTS = [
       "where healthcare facilities request staff",
       "name and location, your name, title, work email and phone number, the roles you need, and any notes you add.",
       "To contact you about a staffing request and to set up your facility as a customer.",
+      // 2026-11-23 (Bruce: "Fix the privacy page"): passwords, for the app's new sign-in.
+      "your password, if you set one",
+      "Passwords are stored scrambled, so no one can read them, and we",
     ],
     absent: ["Review draft", "Not Approved", "Not Binding", "For client and counsel review", "Website Privacy Notice", "It does not currently accept online applications"],
   },
   {
     id: "L04",
-    title: "Help page: the app's sign-in code and in-app account deletion",
+    title: "Help page: the web app's password and emailed code, the iPhone app's sign-in code, and in-app account deletion",
     route: "/support",
-    present: ["Help with the SMWS App", "Email Me a Sign-In Code", "Delete My Account", "We delete your account within 30 days."],
-    absent: ["Review draft"],
+    // 2026-11-23: the web app's password sign-in (Bruce: "Fix the privacy page"); the iPhone app keeps the code.
+    present: [
+      "Help with the SMWS App",
+      "Email Me a Code Instead",
+      "Forgot Password?",
+      "Email Me a Sign-In Code",
+      "Delete My Account",
+      "We delete your account within 30 days.",
+    ],
+    absent: ["Review draft", "no password"],
   },
   // BM-20260925-33 review: the home note under the hero gives the phone and
   // email to use now (tel link plus plain-text address, no second mailto).
