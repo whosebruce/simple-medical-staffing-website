@@ -42,7 +42,7 @@ export default function PrivacyPage() {
           <div className="flex flex-col items-start gap-4">
             <p className="k-eyebrow text-k-sky-ink">Privacy</p>
             <h1 className="k-h1 k-h1-long">Privacy Policy</h1>
-            <p className="k-small">Effective November 2026. Covers this website and the SMWS app.</p>
+            <p className="k-small">Effective December 2026. Covers this website and the SMWS app.</p>
           </div>
           <div className="relative">
             <div aria-hidden className="k-collage-ring -right-4 -top-6 left-auto z-10 w-[110px] sm:w-[140px]" />
