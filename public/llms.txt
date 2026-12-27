@@ -20,8 +20,8 @@ Roles placed: Physical Therapist, Physical Therapy Aide, Occupational Therapist,
 - [For Professionals](https://simplemedicalstaffing.com/professionals/): Per-diem, contract, and permanent opportunities; the roles placed; what to expect from a coordinator.
 - [About](https://simplemedicalstaffing.com/about/): Mission, values, and founder and CEO Dina Casares.
 - [Contact](https://simplemedicalstaffing.com/contact/): Phone, email, and P.O. Box; what to include in a staffing request.
-- [Request Staff](https://simplemedicalstaffing.com/request-staff/): For facilities: a link into the web app's staffing request form, with the phone and email as the other way in.
-- [Apply Now](https://simplemedicalstaffing.com/apply/): How healthcare professionals apply online in the web app, or reach the team by phone or email; what not to send by email.
+- [Request Staff](https://simplemedicalstaffing.com/request-staff/): For facilities: how to request staff by phone or email.
+- [Apply Now](https://simplemedicalstaffing.com/apply/): How healthcare professionals apply by phone or email; what not to send by email.
 
 ## Staffing Solutions in Detail
 

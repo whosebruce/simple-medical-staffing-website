@@ -75,20 +75,10 @@ export default function HomePage() {
             </div>
             {/* Bruce's pre-merge requirement (BM-20260925-33): the note carries the
                 phone and email to use now. Email stays plain text; the only mailto
-                on the site is on /apply/. Since 2026-11-08 the web app is open, so
-                the note says what professionals can do online instead of "still
-                being built". Facilities can start a request online as well, so the
-                phone and email are for everything else. */}
+                on the site is on /apply/. It says nothing about online options
+                while the web app can't be reached (src/lib/app-links.ts). */}
             <p className="k-small text-k-muted">
-              Healthcare professionals can now apply and sign in online in{" "}
-              <Link href="/app" className="k-link">
-                our web app
-              </Link>
-              , and facilities can{" "}
-              <Link href="/request-staff" className="k-link">
-                start a staffing request online
-              </Link>
-              . For anything else, call{" "}
+              To apply, request staff, or ask a question, call{" "}
               <a href={`tel:${BUSINESS_FACTS.phoneTel}`} className="k-link whitespace-nowrap">
                 {BUSINESS_FACTS.phoneDisplay}
               </a>{" "}

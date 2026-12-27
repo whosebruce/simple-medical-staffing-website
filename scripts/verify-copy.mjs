@@ -119,25 +119,19 @@ for (const rule of SITEWIDE_ABSENT) {
   results.push({ id: "T02", title: "team section holds one card, the founder's", route: "/about", pass, wrong });
 }
 
-// Application destination (2026-11-08, online applications on): every
-// "Apply Now" and "Start Your Application" action goes to the web app's
-// application, every "Sign In" and "Sign In on the Web" to its sign-in, and
-// "See Application Options" stays on this site's /apply/. The facility actions
-// mirror them: every "Request Staff" and "Start Your Request" goes to the web
-// app's staffing request form, and "See Staffing Request Options" stays on
-// this site's /request-staff/. Every route carries at least one Apply Now, one
+// Action destinations: every "Apply Now", "Sign In" and "Request Staff" goes
+// where APP_LINKS says (this site's own pages while the web app can't be
+// reached), "See Application Options" to /apply/ and "See Staffing Request
+// Options" to /request-staff/. Every route carries at least one Apply Now, one
 // Request Staff and one Sign In (the header). /apply/ carries exactly
 // one static mailto: contact link to the real address (no query/body data),
 // the only mailto on the site (scripts/verify-site.mjs enforces the sitewide
 // half).
 const LINK_DESTINATIONS = {
   "Apply Now": APP_LINKS.apply,
-  "Start Your Application": APP_LINKS.apply,
   "Sign In": APP_LINKS.signIn,
-  "Sign In on the Web": APP_LINKS.signIn,
   "See Application Options": "/apply/",
   "Request Staff": APP_LINKS.requestStaff,
-  "Start Your Request": APP_LINKS.requestStaff,
   "See Staffing Request Options": "/request-staff/",
 };
 for (const route of PUBLIC_ROUTES) {
@@ -158,7 +152,7 @@ for (const route of PUBLIC_ROUTES) {
   if (!pass) failures += 1;
   results.push({
     id: "R13-link",
-    title: "Apply Now / Start Your Application go to the app's application, Request Staff / Start Your Request to its request form, Sign In to its sign-in, See Application Options to /apply/, See Staffing Request Options to /request-staff/",
+    title: "Apply Now, Sign In, Request Staff and the two See ... Options links go to their pages",
     route,
     pass,
     counted,

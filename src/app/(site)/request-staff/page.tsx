@@ -3,19 +3,17 @@ import Link from "next/link";
 import { EmailText } from "@/components/site/EmailText";
 import { Photo } from "@/components/site/Photo";
 import { StructuredData } from "@/components/site/StructuredData";
-import { APP_LINKS } from "@/lib/app-links";
 import { BUSINESS_FACTS } from "@/lib/brand";
 import { KINDRED_GRADIENTS } from "@/lib/kindred-gradients";
 import { documentTitle, pageMetadata } from "@/lib/seo";
 
-// The facilities' counterpart of /apply/. Every Request Staff on the site goes straight to the web app's
-// request form; this page gives that form an address on the main domain, with the phone and email as the
-// other way in. It says nothing about what the form asks or how fast anyone answers, because the form lives
-// in the app and can change without this page.
+// The facilities' counterpart of /apply/. Every Request Staff on the site comes here while the web app can't be
+// reached (src/lib/app-links.ts): the phone and email are the way to ask. It says nothing about how fast anyone
+// answers.
 const PATH = "/request-staff/";
 const TITLE = "Request Staff";
 const DESCRIPTION =
-  "Request healthcare staff from Simple Medical Workforce Solutions online, or reach our team by phone or email. Please do not send patient information or other sensitive documents.";
+  "Request healthcare staff from Simple Medical Workforce Solutions by phone or email. Please do not send patient information or other sensitive documents.";
 
 export const metadata = pageMetadata({ path: PATH, title: TITLE, description: DESCRIPTION });
 
@@ -31,14 +29,10 @@ export default function RequestStaffPage() {
             <p className="k-eyebrow text-k-sky-ink">Healthcare Facilities</p>
             <h1 className="k-h1 k-h1-long">Request Staff for Your Facility.</h1>
             <p className="k-body">
-              Start your staffing request online. Send what you have and we&apos;ll ask about the rest.
+              Call or email our team. Send what you have and we&apos;ll ask about the rest.
             </p>
-            <a href={APP_LINKS.requestStaff} className="k-btn-primary mt-1">
-              Start Your Request
-            </a>
           </div>
-          <div className="flex flex-col gap-2">
-            <p className="k-body">Prefer to talk first? Call or email our team.</p>
+          <div>
             <div className="k-hairlist border-y border-k-line">
               <div className="flex items-center gap-5 py-5">
                 <span aria-hidden className="k-glyph hidden h-11 w-11 sm:block" style={{ background: KINDRED_GRADIENTS["sky-violet"] }} />

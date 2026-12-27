@@ -42,12 +42,11 @@ const ROUTES = [
   "/privacy/",
   "/support/",
 ];
-// 2026-11-08: Sign In and every Apply Now go to the live web app, in the same tab.
-// Every Request Staff does too: the app's staffing request form is the facilities' Apply Now.
+// Mirrors src/lib/app-links.ts: this site's own pages while the web app can't be reached (2026-12-26).
 const APP_LINKS = {
-  signIn: "https://app.simplemedicalstaffing.com/account/sign-in",
-  apply: "https://app.simplemedicalstaffing.com/apply",
-  requestStaff: "https://app.simplemedicalstaffing.com/request-staff",
+  signIn: "/app/",
+  apply: "/apply/",
+  requestStaff: "/request-staff/",
 };
 // TASK-20260923-14: the audience disclosure groups in the header (the same
 // lists at every width; a panel from 1024px, an inline menu group below).
@@ -219,13 +218,11 @@ async function main() {
             }),
           }));
           // TASK-20260923-14: the two social icon links (four on /contact/),
-          // each named, 44px, opening a new tab without a referrer. 2026-11-08:
-          // every other outside link is the web app's sign-in, application or
-          // staffing request form, in the same tab, and each page links all three.
+          // each named, 44px, opening a new tab without a referrer, are the only
+          // outside links. Each page also links Sign In, Apply Now and Request Staff.
           const expectedSocial = route === "/contact/" ? 4 : 2;
           const appUrls = Object.values(APP_LINKS);
-          const social = data.outbound.filter((o) => !appUrls.includes(o.href));
-          const app = data.outbound.filter((o) => appUrls.includes(o.href));
+          const social = data.outbound;
           const socialOk =
             social.length === expectedSocial &&
             social.every(
@@ -234,7 +231,7 @@ async function main() {
                 o.target === "_blank" && o.rel === "noopener noreferrer" && o.w >= 44 && o.h >= 44 && o.glyph,
             );
           if (!socialOk) sink.add("social-links");
-          if (!appUrls.every((u) => app.some((o) => o.href === u)) || app.some((o) => o.target !== null)) sink.add("app-links");
+          if (!appUrls.every((u) => data.internalLinks.includes(u))) sink.add("app-links");
           if (!data.signInVisible) sink.add("sign-in-hidden");
           if (width < 1024) {
             const toggle = page.getByRole("button", { name: "Open Navigation" });

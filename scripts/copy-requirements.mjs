@@ -16,17 +16,14 @@ export const FEATURED_FOUNDER = { name: "Dina Casares", title: "Founder & Chief 
 export const APPLICATION_CONTACT = "info@simplemedicalstaffing.com";
 
 /**
- * The live web app (src/lib/app-links.ts). Bruce, 2026-11-08: online
- * applications are on, Sign In sits in the header and footer, and every
- * "Apply Now" goes straight to the app's application. With the two social
- * profiles these are the only outside links (scripts/verify-site.mjs); they
- * open in the same tab. requestStaff is the facilities' counterpart of apply:
- * every "Request Staff" goes straight to the app's staffing request form.
+ * Where Sign In, Apply Now and Request Staff go (mirrors src/lib/app-links.ts).
+ * The web app can't be reached (2026-12-26), so all three stay on this site,
+ * on pages that give the phone and email, and no page links to the app.
  */
 export const APP_LINKS = {
-  signIn: "https://app.simplemedicalstaffing.com/account/sign-in",
-  apply: "https://app.simplemedicalstaffing.com/apply",
-  requestStaff: "https://app.simplemedicalstaffing.com/request-staff",
+  signIn: "/app/",
+  apply: "/apply/",
+  requestStaff: "/request-staff/",
 };
 
 // Every indexable canonical route (mirrors src/lib/site-routes.ts, which the
@@ -273,86 +270,64 @@ export const REQUIREMENTS = [
   },
   // BM-20260925-33 review: the home note under the hero gives the phone and
   // email to use now (tel link plus plain-text address, no second mailto).
-  // 2026-11-08 (web app open, Bruce): it no longer says the platform is
-  // "still being built"; it says professionals can apply and sign in online.
+  // While the web app can't be reached (2026-12-26) it offers nothing online.
   {
     id: "H01",
-    title: "Home note: professionals apply and sign in online, facilities start a staffing request online; the phone and email for everything else",
+    title: "Home note: apply, request staff or ask by phone or email",
     route: "/",
-    present: [
-      "Healthcare professionals can now apply and sign in online in",
-      ">our web app</a>, and facilities can",
-      ">start a staffing request online</a>. For anything else, call",
-    ],
-    absent: ["still being built", "For now, our team handles every request directly", "every request directly by phone and email", "For staffing requests and anything else"],
+    present: ["To apply, request staff, or ask a question, call"],
+    absent: ["still being built", "apply and sign in online", "our web app", "start a staffing request online"],
   },
-  // 2026-11-08 (Bruce): online applications are on. /apply stays for old
-  // links: one button into the app's application, then the phone and email,
-  // with the sensitive-documents caution. The app's /apply has no
-  // save-and-finish-later, so the page doesn't promise one.
+  // While the web app can't be reached (2026-12-26), the pages Sign In, Apply
+  // Now and Request Staff lead to give the phone and email and offer nothing
+  // online. The one mailto stays on /apply.
   {
     id: "A01",
-    title: "Apply page: Start Your Application in the app, phone and email as the other way in",
+    title: "Apply page: apply by phone or email",
     route: "/apply",
     present: [
-      "Apply online in our app. Start with a short application: the basics and the role you want. If it looks like a fit, we'll email you a private link to complete your full application.",
-      `href="${APP_LINKS.apply}"`,
-      "Start Your Application",
-      "Prefer to talk first? Call or email our team.",
+      "Call or email our team to apply. Tell us the role you want, where you are located, and the type of schedule you are looking for.",
+      'href="tel:+17605362178"',
       "Please do not email medical records, Social Security numbers, license images, patient information, or other sensitive documents.",
     ],
-    absent: ["being rebuilt", "when the new application process is ready", "Call or email to express interest"],
+    absent: ["Apply online", "Start Your Application", "in our app", "Prefer to talk first?"],
   },
-  // /request-staff is /apply for facilities: one button into the app's staffing
-  // request form, then the phone and the email (as text: the one mailto stays
-  // on /apply), with the sensitive-documents caution. It describes neither the
-  // form's questions nor a response time, so the app can change both.
   {
     id: "Q01",
-    title: "Request Staff page: Start Your Request in the app, phone and email as the other way in",
+    title: "Request Staff page: ask by phone or email",
     route: "/request-staff",
     present: [
-      "Start your staffing request online. Send what you have and we'll ask about the rest.",
-      `href="${APP_LINKS.requestStaff}"`,
-      "Start Your Request",
-      "Prefer to talk first? Call or email our team.",
+      "Call or email our team. Send what you have and we'll ask about the rest.",
       "Email · Staffing Requests",
       "Please do not include patient information, medical records, or other sensitive documents in an email.",
     ],
-    absent: ["mailto:", "<form"],
+    absent: ["mailto:", "<form", "request online", "Start Your Request", "Prefer to talk first?"],
   },
-  // The checklist was written when a request could only be phoned or emailed
-  // in. It must not tell a facility there is no form now that there is one.
   {
     id: "Q02",
-    title: "Staffing request checklist: a request can be started online, or by phone or email",
+    title: "Staffing request checklist: send it by phone or email",
     route: "/solutions/staffing-request-checklist",
-    present: [
-      "These are suggestions, not requirements.",
-      `href="${APP_LINKS.requestStaff}" class="k-link">start a request online</a>. Or call or email with the details above`,
-    ],
-    absent: ["There is no form to fill out", "not a form to complete"],
+    present: ["These are suggestions, not requirements.", "Call or email with the details above, in whatever order you have them"],
+    absent: ["request online"],
   },
   {
     id: "A02",
-    title: "App page: the web app is open now (Sign In on the Web); the iPhone app is coming to the App Store soon",
+    title: "App page: online sign-in isn't available; the phone and email",
     route: "/app",
     present: [
-      "Open Now",
-      "Our web app is open now for healthcare professionals and our office team.",
-      "Sign In on the Web",
-      `href="${APP_LINKS.signIn}"`,
-      "What You Can Do in Your Web Browser Now",
-      "The iPhone app is coming to the App Store soon.",
+      "Online Sign-In Isn't Available Right Now.",
+      "Need help with your shifts, your application, or a staffing request? Call or email our team.",
+      'href="tel:+17605362178"',
+      "Please do not email medical records, Social Security numbers, license images, patient information, or other sensitive documents.",
     ],
-    absent: ["Coming soon", "almost ready", "When it opens", "What you'll be able to do", "You don't have to wait for the app", "apps.apple.com"],
+    absent: ["Open Now", "is open now", "Sign In on the Web", "apps.apple.com"],
   },
   {
     id: "A03",
-    title: "Candidate FAQ: how to apply online",
+    title: "Candidate FAQ: apply by phone or email",
     route: "/professionals/faq",
-    present: ["Apply online. Start with a short", "If it looks like a fit, we'll email you a private link to complete your full application."],
-    absent: ["being rebuilt", "for now the way in is a call or an email"],
+    present: [", and a coordinator will help. The", ">application options</a>", "page has both in one place."],
+    absent: ["Apply online", "online application"],
   },
 ];
 
@@ -408,7 +383,7 @@ export const SITEWIDE_PRESENT = [
   },
   {
     id: "N02",
-    title: "Sign In to the web app in the header (utility row, bar, menu) and footer (2026-11-08)",
+    title: "Sign In in the header (utility row, bar, menu)",
     present: [
       `href="${APP_LINKS.signIn}" data-site-sign-in="utility"`,
       `href="${APP_LINKS.signIn}" data-site-sign-in="inline"`,
@@ -468,10 +443,7 @@ export const SITEWIDE_ABSENT = [
 // ---------------------------------------------------------------------------
 export const CANONICAL_ACTION_LABELS = [
   "Apply Now",
-  // The facility action is named after the app's form, which every one of
-  // these links opens.
   "Request Staff",
-  "Start Your Request",
   "See Staffing Request Options",
   "Find Your Next Role",
   "Explore Staffing Solutions",
@@ -484,10 +456,7 @@ export const CANONICAL_ACTION_LABELS = [
   "Skip to Content",
   "Open Navigation",
   "Close Navigation",
-  // 2026-11-08: the web app (Sign In, Start Your Application, Sign In on the Web).
   "Sign In",
-  "Start Your Application",
-  "Sign In on the Web",
   // TASK-20260917-07 service pages, checklist and FAQ.
   "More About Contract Staffing",
   "More About Per-Diem Staffing",
@@ -541,9 +510,9 @@ export const ROUTE_LABELS = {
   "/professionals/faq": ["Apply Now", "Request Staff", "Talk to Our Team"],
   "/about": ["Apply Now", "Request Staff", "Work with Us"],
   "/contact": ["Apply Now", "Request Staff", "See Application Options", "See Staffing Request Options", "See the Staffing Request Checklist"],
-  "/request-staff": ["Apply Now", "Request Staff", "Start Your Request"],
-  "/apply": ["Apply Now", "Request Staff", "Start Your Application"],
-  "/app": ["Sign In on the Web", "Apply Now", "Request Staff", "Talk to Our Team"],
+  "/request-staff": ["Apply Now", "Request Staff"],
+  "/apply": ["Apply Now", "Request Staff"],
+  "/app": ["Apply Now", "Request Staff"],
   "/privacy": ["Apply Now", "Request Staff"],
   "/support": ["Apply Now", "Request Staff"],
 };
@@ -559,7 +528,7 @@ export const PAGE_DESCRIPTIONS = {
   "/professionals/faq": "Answers for healthcare professionals considering Simple Medical Workforce Solutions",
   "/about": "Meet founder and CEO Dina Casares.",
   "/contact": "Call +1 (760) 536-2178 or email info@simplemedicalstaffing.com",
-  "/app": "The Simple Medical Workforce Solutions web app is open now for healthcare professionals and our office team",
-  "/apply": "Apply online for per-diem, contract, or permanent healthcare roles with Simple Medical Workforce Solutions, or reach our team by phone or email.",
-  "/request-staff": "Request healthcare staff from Simple Medical Workforce Solutions online, or reach our team by phone or email.",
+  "/app": "Online sign-in for Simple Medical Workforce Solutions isn't available right now.",
+  "/apply": "Apply by phone or email for per-diem, contract, or permanent healthcare roles with Simple Medical Workforce Solutions.",
+  "/request-staff": "Request healthcare staff from Simple Medical Workforce Solutions by phone or email.",
 };

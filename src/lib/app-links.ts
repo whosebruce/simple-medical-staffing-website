@@ -1,13 +1,12 @@
-// The live web app at app.simplemedicalstaffing.com (Bruce, 2026-11-08): online applications are on and this
-// website is the one public home, so the header and footer carry Sign In and every Apply Now goes straight to
-// the app's application. These are the only outside links besides the two social profiles: APP_LINKS in
-// scripts/copy-requirements.mjs mirrors them, and scripts/verify-site.mjs refuses any other outside URL.
-// They open in the same tab (the app is ours, not a third party).
+// Where Sign In, Apply Now and Request Staff go. The web app at app.simplemedicalstaffing.com can't be reached
+// (found 2026-12-26: its address no longer resolves), so all three stay on this site, on pages that give the
+// phone and email. No page may link to the app while it is down: scripts/verify-site.mjs refuses any outside link
+// besides the two social profiles. scripts/copy-requirements.mjs and scripts/verify-browser.cjs mirror this list.
 //
-// requestStaff is the facilities' counterpart of apply: the app's public staffing request form, so every
-// "Request Staff" goes straight to it and this site still collects nothing itself.
+// When the app is back, revert the commit that added this note, rebuild docs/ and check that all three app
+// addresses open before publishing.
 export const APP_LINKS = {
-  signIn: "https://app.simplemedicalstaffing.com/account/sign-in",
-  apply: "https://app.simplemedicalstaffing.com/apply",
-  requestStaff: "https://app.simplemedicalstaffing.com/request-staff",
+  signIn: "/app/",
+  apply: "/apply/",
+  requestStaff: "/request-staff/",
 } as const;

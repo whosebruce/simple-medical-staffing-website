@@ -1,31 +1,21 @@
 import Image from "next/image";
-import Link from "next/link";
+import { EmailText } from "@/components/site/EmailText";
 import { Photo } from "@/components/site/Photo";
 import { StructuredData } from "@/components/site/StructuredData";
-import { APP_LINKS } from "@/lib/app-links";
+import { BUSINESS_FACTS } from "@/lib/brand";
 import { KINDRED_GRADIENTS } from "@/lib/kindred-gradients";
 import { documentTitle, pageMetadata } from "@/lib/seo";
 
-// simplemedicalstaffing.com/app (Bruce, 2026-10-01): the address Dina and Rod give professionals for the app.
-// The web app is open at app.simplemedicalstaffing.com (Bruce, 2026-11-08): this page sends professionals and
-// the office team to its sign-in. The iPhone app is "coming to the App Store soon", with no date and no store
-// badge or link until it is live; then add its App Store link here (and list the URL in src/lib/app-links.ts and
-// scripts/copy-requirements.mjs APP_LINKS, which scripts/verify-site.mjs reads).
+// simplemedicalstaffing.com/app (Bruce, 2026-10-01): the address Dina and Rod give professionals for the app, and
+// where Sign In goes while the web app can't be reached (src/lib/app-links.ts). It says so, and gives the phone
+// and email. It gives no reason and no return date.
 
 const PATH = "/app/";
 const TITLE = "The App";
 const DESCRIPTION =
-  "The Simple Medical Workforce Solutions web app is open now for healthcare professionals and our office team: open shifts with their pay, your schedule, clocking in and out, and what you earned each week.";
+  "Online sign-in for Simple Medical Workforce Solutions isn't available right now. Call or email our team for help with your shifts, your application, or a staffing request.";
 
 export const metadata = pageMetadata({ path: PATH, title: TITLE, description: DESCRIPTION });
-
-const FEATURES = [
-  "See open shifts and what they pay before you say yes.",
-  "Pick up shifts and keep your schedule in one place.",
-  "Clock in and out of your shifts.",
-  "Know what you still need before you can work.",
-  "See what you earned each week.",
-] as const;
 
 export default function AppPage() {
   return (
@@ -39,45 +29,44 @@ export default function AppPage() {
         <div className="flex flex-col gap-7 rounded-[clamp(32px,4vw,48px)] border border-k-line bg-white p-7 shadow-[0_30px_80px_-50px_rgba(30,58,110,0.55)] sm:p-12">
           <Image src="/kindred/logos/kindred-mark.svg" alt="" width={56} height={56} unoptimized />
           <div className="flex flex-col items-start gap-4">
-            <p className="k-eyebrow k-eyebrow-violet text-k-violet-ink">Open Now</p>
-            <h1 className="k-h1 k-h1-long">The Simple Medical Workforce Solutions App.</h1>
+            <p className="k-eyebrow k-eyebrow-violet text-k-violet-ink">Staff and Professionals</p>
+            <h1 className="k-h1 k-h1-long">Online Sign-In Isn&apos;t Available Right Now.</h1>
             <p className="k-body">
-              Our web app is open now for healthcare professionals and our office team. Sign in from your web browser on a
-              phone or computer.
+              Need help with your shifts, your application, or a staffing request? Call or email our team.
             </p>
-            <a href={APP_LINKS.signIn} className="k-btn-primary mt-1">
-              Sign In on the Web
-            </a>
-            <p className="k-small">The iPhone app is coming to the App Store soon.</p>
           </div>
-          <div className="flex flex-col gap-1">
-            <p className="k-eyebrow k-eyebrow-plain text-k-muted">What You Can Do in Your Web Browser Now</p>
-            <ul className="k-hairlist border-y border-k-line">
-              {FEATURES.map((feature, i) => (
-                <li key={feature} className="flex items-center gap-5 py-4">
-                  <span
-                    aria-hidden
-                    className="k-glyph h-3 w-3 shrink-0"
-                    style={{ background: KINDRED_GRADIENTS[i % 2 === 0 ? "sky-violet" : "violet-sky"] }}
-                  />
-                  <span className="k-body text-k-navy">{feature}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="flex flex-col items-start gap-4">
-            <p className="k-body">
-              New to Simple Medical Workforce Solutions? Apply online, or call or email our team to get started.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <a href={APP_LINKS.apply} className="k-btn-primary">
-                Apply Now
-              </a>
-              <Link href="/contact" className="k-btn-outline">
-                Talk to Our Team
-              </Link>
+          <div className="k-hairlist border-y border-k-line">
+            <div className="flex items-center gap-5 py-5">
+              <span aria-hidden className="k-glyph hidden h-11 w-11 sm:block" style={{ background: KINDRED_GRADIENTS["sky-violet"] }} />
+              <div className="flex min-w-0 flex-col items-start gap-1">
+                <p className="k-eyebrow k-eyebrow-plain text-k-muted">Call</p>
+                <a
+                  href={`tel:${BUSINESS_FACTS.phoneTel}`}
+                  className="k-focus inline-flex min-h-11 items-center font-display text-xl font-extrabold text-k-navy underline decoration-k-sky decoration-2 underline-offset-[6px]"
+                >
+                  {BUSINESS_FACTS.phoneDisplay}
+                </a>
+              </div>
+            </div>
+            <div className="flex items-center gap-5 py-5">
+              <span
+                aria-hidden
+                className="k-glyph k-glyph-sq hidden h-11 w-11 rounded-[14px] sm:block"
+                style={{ background: KINDRED_GRADIENTS["violet-sky"] }}
+              />
+              <div className="flex min-w-0 flex-col items-start gap-1">
+                <p className="k-eyebrow k-eyebrow-plain text-k-muted">Email</p>
+                {/* Plain text: the site's one mailto link stays on /apply/. */}
+                <p className="flex min-h-11 items-center font-bold text-k-navy">
+                  <EmailText />
+                </p>
+              </div>
             </div>
           </div>
+          <p className="k-small rounded-[24px] bg-k-teal-tint px-5 py-4 text-k-navy">
+            Please do not email medical records, Social Security numbers, license images, patient information, or other
+            sensitive documents.
+          </p>
         </div>
         <div className="relative mx-auto w-full max-w-[420px] lg:max-w-none">
           <div aria-hidden className="k-collage-ring -right-3 top-[10%] left-auto w-[30%] sm:-right-6" />

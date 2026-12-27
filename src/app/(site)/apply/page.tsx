@@ -3,19 +3,16 @@ import Link from "next/link";
 import { EmailText } from "@/components/site/EmailText";
 import { Photo } from "@/components/site/Photo";
 import { StructuredData } from "@/components/site/StructuredData";
-import { APP_LINKS } from "@/lib/app-links";
 import { BUSINESS_FACTS } from "@/lib/brand";
 import { KINDRED_GRADIENTS } from "@/lib/kindred-gradients";
 import { documentTitle, pageMetadata } from "@/lib/seo";
 
-// Online applications are on (Bruce, 2026-11-08). Every Apply Now on the site goes straight to the web app's
-// application; this page stays for old links: one button into the app, and the phone and email as the other way
-// in. The two-step wording is the app's own (/apply: a short application, then a private link by email); it has
-// no save-and-finish-later, so the page doesn't promise one.
+// Every Apply Now on the site comes here while the web app can't be reached (src/lib/app-links.ts): the phone and
+// email are the way to apply.
 const PATH = "/apply/";
 const TITLE = "Apply Now";
 const DESCRIPTION =
-  "Apply online for per-diem, contract, or permanent healthcare roles with Simple Medical Workforce Solutions, or reach our team by phone or email. Please do not email sensitive documents.";
+  "Apply by phone or email for per-diem, contract, or permanent healthcare roles with Simple Medical Workforce Solutions. Please do not email sensitive documents.";
 
 export const metadata = pageMetadata({ path: PATH, title: TITLE, description: DESCRIPTION });
 
@@ -34,15 +31,11 @@ export default function ApplyPage() {
             <p className="k-eyebrow k-eyebrow-violet text-k-violet-ink">Healthcare Professionals</p>
             <h1 className="k-h1 k-h1-long">Let&apos;s Talk About Your Next Role.</h1>
             <p className="k-body">
-              Apply online in our app. Start with a short application: the basics and the role you want. If it looks like a
-              fit, we&apos;ll email you a private link to complete your full application.
+              Call or email our team to apply. Tell us the role you want, where you are located, and the type of schedule
+              you are looking for.
             </p>
-            <a href={APP_LINKS.apply} className="k-btn-primary mt-1">
-              Start Your Application
-            </a>
           </div>
-          <div className="flex flex-col gap-2">
-            <p className="k-body">Prefer to talk first? Call or email our team.</p>
+          <div>
             <div className="k-hairlist border-y border-k-line">
               <div className="flex items-center gap-5 py-5">
                 <span aria-hidden className="k-glyph hidden h-11 w-11 sm:block" style={{ background: KINDRED_GRADIENTS["sky-violet"] }} />
