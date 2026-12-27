@@ -26,17 +26,11 @@ const GETTING_STARTED: Faq[] = [
     q: "How Do I Apply?",
     a: (
       <>
-        Apply online. Start with a short{" "}
-        <a href={APP_LINKS.apply} className={link}>
-          online application
-        </a>
-        : the basics and the role you want. If it looks like a fit, we&apos;ll email you a private link to complete your full
-        application. You can also call {BUSINESS_FACTS.phoneDisplay} or email {BUSINESS_FACTS.email}, and a coordinator will
-        help. The{" "}
+        Call {BUSINESS_FACTS.phoneDisplay} or email {BUSINESS_FACTS.email}, and a coordinator will help. The{" "}
         <Link href="/apply" className={link}>
           application options
         </Link>{" "}
-        page has every way in one place.
+        page has both in one place.
       </>
     ),
   },

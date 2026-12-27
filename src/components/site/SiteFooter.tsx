@@ -97,7 +97,7 @@ export function SiteFooter() {
                 <ul className="flex flex-col">
                   {column.links.map((link) => (
                     <li key={`${column.heading}-${link.label}`}>
-                      {/* Sign In, Apply Now and Request Staff go to the web app (src/lib/app-links.ts): plain same-tab links. */}
+                      {/* Where Sign In, Apply Now and Request Staff go: src/lib/app-links.ts. */}
                       {/^https?:/.test(link.href) ? (
                         <a href={link.href} className="k-footer-link">
                           {link.label}

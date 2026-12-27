@@ -2,7 +2,7 @@
 
 Source for [simplemedicalstaffing.com](https://simplemedicalstaffing.com), the public website of Simple Medical Workforce Solutions, a healthcare staffing agency serving all of Southern California: San Diego, Orange County, Los Angeles County, and the Inland Empire. Our primary focus is San Diego. It offers contract, per-diem and direct placement for SNF, rehab centers, and hospitals. Its public address is a mailing address, P.O. Box 606, Carlsbad, CA 92008, not an office.
 
-The site is a brochure: static HTML served by GitHub Pages. There are no forms, uploads or backend, and this repository holds only public website code and media. The staffing platform itself lives in a separate private repository; its web app at `app.simplemedicalstaffing.com` is where people sign in, apply and request staff, and this site links to it (Sign In, every Apply Now and every Request Staff).
+The site is a brochure: static HTML served by GitHub Pages. There are no forms, uploads or backend, and this repository holds only public website code and media. The staffing platform itself lives in a separate private repository; its web app at `app.simplemedicalstaffing.com` is where people sign in, apply and request staff. It has been unreachable since at least 2026-12-26, so Sign In, Apply Now and Request Staff go to this site's own `/app/`, `/apply/` and `/request-staff/` pages, which give the phone and email.
 
 ## Two publishing modes
 
@@ -78,7 +78,7 @@ The build stops if anything else is in that folder, apart from its `README.md` (
 
 ## Rules for this repository
 
-- Static export only. No forms, form actions or uploads. The only links into the staffing platform are its web app's sign-in (`https://app.simplemedicalstaffing.com/account/sign-in`), application (`https://app.simplemedicalstaffing.com/apply`) and staffing request form (`https://app.simplemedicalstaffing.com/request-staff`), from `src/lib/app-links.ts`, opening in the same tab; never its preview or private pages. `scripts/verify-site.mjs` refuses any other outside link besides the two social profiles.
+- Static export only. No forms, form actions or uploads. No links into the staffing platform while its web app is unreachable: `src/lib/app-links.ts` holds where Sign In, Apply Now and Request Staff go, and how to switch them back. `scripts/verify-site.mjs` refuses any outside link besides the two social profiles.
 - `/apply/` carries the one permitted `mailto:` link. No other page has one.
 - No applicant, patient, credential or client data, ever. See [`SECURITY.md`](SECURITY.md).
 - Editorial style: no em dashes. Title Case is the brand's voice for page titles, section headings, FAQ questions, buttons and button-like links, navigation and footer links, labels and card titles; real sentences (body copy, descriptions, FAQ answers, legal text) stay in sentence case. Small words (a, an, the, and, or, of, to, in, on, for, with, at, by) stay lowercase unless first or last. The casing is in the words themselves, not CSS `text-transform` (the uppercase eyebrow labels are a type treatment on top of Title Case words).

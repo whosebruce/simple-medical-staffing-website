@@ -24,8 +24,8 @@ const MENU_LINKS = [{ label: "Home", href: "/" }, ...NAV_LINKS] as const;
 // for facilities, Apply Now for professionals only. Button names never say
 // "menu" or "navigation" (the menu button owns those words).
 //
-// Sign In and Apply Now (Bruce, 2026-11-08) go to the live web app
-// (src/lib/app-links.ts) as plain same-tab links. Sign In is the app's
+// Sign In and Apply Now go where src/lib/app-links.ts says, as plain
+// same-tab links. Sign In is the app's
 // accepted treatment of this same header, kept secondary to the pill buttons:
 // below 1280px a 44px utility row above the bar ("Staff and Professionals ·
 // Sign In") that scrolls away (the header sticks at top: -45px, so only the
