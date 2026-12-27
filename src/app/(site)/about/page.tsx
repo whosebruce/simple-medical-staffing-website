@@ -47,8 +47,7 @@ const VALUES = [
 
 const MONOGRAM = "linear-gradient(135deg, var(--color-k-navy), var(--color-k-violet-ink))";
 
-// First and last initials, so a three-part name keeps a two-letter monogram
-// (Dina Casares: DC; Brandon Lee Rodriguez-Washington: BR; Alexis Amicay: AA).
+// First and last initials, so any longer name keeps a two-letter monogram (Dina Casares: DC).
 function initials(name: string): string {
   const parts = name.split(/\s+/);
   return parts.length > 1 ? `${parts[0][0]}${parts[parts.length - 1][0]}` : parts[0][0];
@@ -141,75 +140,47 @@ export default function AboutPage() {
             </h2>
           </div>
           <ul className="flex flex-col gap-6">
-            {LEADERSHIP_ROLES.map((role) =>
-              role.biography ? (
-                <li
-                  key={role.title}
-                  className="relative rounded-[clamp(32px,4vw,48px)] border border-k-line bg-white p-7 shadow-[0_30px_70px_-50px_rgba(30,58,110,0.55)] sm:p-10 lg:p-12"
-                >
-                  {/* The aura is clipped by its own decorative layer, so the card
-                      holding Dina's biography is not an overflow-clipping box
-                      around text (as in the preview, SMWS 01ba36c). */}
-                  <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
-                    <div className="k-aura -right-40 -top-48 h-[420px] w-[420px]" />
-                  </div>
-                  <div className="relative flex flex-wrap items-center gap-5">
-                    <span
-                      aria-hidden
-                      className="flex h-20 w-20 flex-none items-center justify-center rounded-full font-display text-2xl font-extrabold text-white ring-4 ring-k-sky-tint"
-                      style={{ background: MONOGRAM }}
-                    >
-                      {initials(role.name)}
-                    </span>
-                    <div className="flex min-w-0 flex-col gap-1">
-                      <p className="k-eyebrow text-k-sky-ink">{role.biography.eyebrow}</p>
-                      <h3 className="font-display text-[clamp(1.5rem,1.2rem+1vw,2rem)] font-extrabold tracking-[-0.02em]">{role.name}</h3>
-                      <p className="font-body text-[16px] font-bold text-k-violet-ink">{role.title}</p>
-                      <p className="k-small">{role.biography.organization}</p>
-                    </div>
-                  </div>
-                  {/* Dina's own paragraphs, in her order: one column on small
-                      screens, two balanced columns from 1024px. */}
-                  <div className="relative mt-10 border-t border-k-line pt-8 lg:columns-2 lg:gap-12">
-                    {role.biography.paragraphs.map((paragraph) => (
-                      <p key={paragraph.slice(0, 40)} className="k-small mb-5 text-[16px] break-inside-avoid">
-                        {paragraph}
-                      </p>
-                    ))}
-                  </div>
-                  <div className="relative mt-3 flex flex-col items-start gap-3 border-t border-k-line pt-6">
-                    <span aria-hidden className="h-2 w-12 rounded-full" style={{ background: KINDRED_GRADIENTS["sky-violet"] }} />
-                    <p className="font-display text-[19px] font-extrabold text-k-violet-ink">{role.biography.closing}</p>
-                  </div>
-                </li>
-              ) : null,
-            )}
-          </ul>
-          {/* Team members without a biography yet: a smaller card each, the
-              same monogram standing in for a headshot. */}
-          <ul className="mt-6 grid gap-6 sm:grid-cols-2">
-            {LEADERSHIP_ROLES.map((role) =>
-              role.biography ? null : (
-                <li
-                  key={role.title}
-                  className="flex items-center gap-5 rounded-[clamp(28px,3vw,40px)] border border-k-line bg-white p-6 shadow-[0_30px_70px_-50px_rgba(30,58,110,0.55)] sm:p-8"
-                >
+            {LEADERSHIP_ROLES.map((role) => (
+              <li
+                key={role.title}
+                className="relative rounded-[clamp(32px,4vw,48px)] border border-k-line bg-white p-7 shadow-[0_30px_70px_-50px_rgba(30,58,110,0.55)] sm:p-10 lg:p-12"
+              >
+                {/* The aura is clipped by its own decorative layer, so the card
+                    holding Dina's biography is not an overflow-clipping box
+                    around text (as in the preview, SMWS 01ba36c). */}
+                <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
+                  <div className="k-aura -right-40 -top-48 h-[420px] w-[420px]" />
+                </div>
+                <div className="relative flex flex-wrap items-center gap-5">
                   <span
                     aria-hidden
-                    className="flex h-16 w-16 flex-none items-center justify-center rounded-full font-display text-xl font-extrabold text-white ring-4 ring-k-sky-tint"
+                    className="flex h-20 w-20 flex-none items-center justify-center rounded-full font-display text-2xl font-extrabold text-white ring-4 ring-k-sky-tint"
                     style={{ background: MONOGRAM }}
                   >
                     {initials(role.name)}
                   </span>
-                  {/* min-w-0 + break-words: a long full name or title wraps
-                      inside the card instead of pushing it wider. */}
-                  <div className="flex min-w-0 flex-col gap-1 break-words">
-                    <h3 className="font-display text-[clamp(1.25rem,1.1rem+0.6vw,1.6rem)] font-extrabold tracking-[-0.02em]">{role.name}</h3>
+                  <div className="flex min-w-0 flex-col gap-1">
+                    <p className="k-eyebrow text-k-sky-ink">{role.biography.eyebrow}</p>
+                    <h3 className="font-display text-[clamp(1.5rem,1.2rem+1vw,2rem)] font-extrabold tracking-[-0.02em]">{role.name}</h3>
                     <p className="font-body text-[16px] font-bold text-k-violet-ink">{role.title}</p>
+                    <p className="k-small">{role.biography.organization}</p>
                   </div>
-                </li>
-              ),
-            )}
+                </div>
+                {/* Dina's own paragraphs, in her order: one column on small
+                    screens, two balanced columns from 1024px. */}
+                <div className="relative mt-10 border-t border-k-line pt-8 lg:columns-2 lg:gap-12">
+                  {role.biography.paragraphs.map((paragraph) => (
+                    <p key={paragraph.slice(0, 40)} className="k-small mb-5 text-[16px] break-inside-avoid">
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
+                <div className="relative mt-3 flex flex-col items-start gap-3 border-t border-k-line pt-6">
+                  <span aria-hidden className="h-2 w-12 rounded-full" style={{ background: KINDRED_GRADIENTS["sky-violet"] }} />
+                  <p className="font-display text-[19px] font-extrabold text-k-violet-ink">{role.biography.closing}</p>
+                </div>
+              </li>
+            ))}
           </ul>
           <p className="k-small mt-5">Additional leadership information will be added as the team grows.</p>
           <p className="k-body mt-8 max-w-[720px]">

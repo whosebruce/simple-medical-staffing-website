@@ -10,6 +10,9 @@
 // editorial pass: meaning, facts and terminology are the owner's; em dashes
 // were rewritten as commas, periods or colons.
 
+/** The one person featured in the About page's team section and named in the structured data. */
+export const FEATURED_FOUNDER = { name: "Dina Casares", title: "Founder & Chief Executive Officer", monogram: "DC" };
+
 export const APPLICATION_CONTACT = "info@simplemedicalstaffing.com";
 
 /**
@@ -204,16 +207,10 @@ export const REQUIREMENTS = [
   },
   {
     id: "T01",
-    title: "Team cards: full names and titles (Dina, 2026-11-16); bios pending, monograms stand in",
+    title: "Team section: the founder is the only featured person",
     route: "/about",
-    present: [
-      "Our Team",
-      ">Brandon Lee Rodriguez-Washington</h3>",
-      ">President/ Co-Founder</p>",
-      ">Alexis Amicay</h3>",
-      ">Director of Talent and Workforce Operations</p>",
-    ],
-    absent: ["Chief Operating Officer", "Staffing Coordinator", ">Brandon</h3>", ">Alexis</h3>", "pending client confirmation"],
+    present: ["Our Team", ">Dina Casares</h3>"],
+    absent: ["Chief Operating Officer", "Staffing Coordinator", "pending client confirmation"],
   },
   // TASK-20261116-02 then Dina's email of 2026-11-17: the address is a P.O.
   // Box, not an office ("Visit"), and it carries no "Mailing Address" label.
@@ -433,6 +430,13 @@ export const SITEWIDE_PRESENT = [
 
 /** Terminology that must not appear anywhere in the generated public site. */
 export const SITEWIDE_ABSENT = [
+  // 2026-12-26: the founder is the only person featured on the public site. T02 in verify-copy.mjs checks the shape of
+  // the team section; this keeps the retired listings out of every page.
+  {
+    id: "T03",
+    title: "Retired leadership listings absent sitewide",
+    pattern: /\bBrandon\b|Rodriguez-Washington|\bAlexis\b|\bAmicay\b|Co-?\s?Founder|Director of Talent/i,
+  },
   // Dina, 2026-11-17: no "primary focus" claim (other counties should feel free to reach out) and no
   // "Mailing Address" label next to the P.O. Box, in any text asset.
   { id: "F07", title: "No primary-focus line sitewide (Dina, 2026-11-17)", pattern: /primary focus/i },

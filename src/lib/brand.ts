@@ -53,18 +53,4 @@ export const LEADERSHIP_ROLES = [
       closing: "Her mission is simple: Building Stronger Healthcare Teams.",
     },
   },
-  // Names and titles from Dina on 2026-11-16 ("add Brandon and Alexis last name ... Brandon title, it should be
-  // President/ Co-Founder and for Alexis her title should be Director of Talent and Workforce Operations"). Her
-  // title wording is kept exactly. No headshots yet (the monogram stands in) and no biography until each person
-  // supplies one.
-  {
-    title: "President/ Co-Founder",
-    name: "Brandon Lee Rodriguez-Washington",
-    biography: null,
-  },
-  {
-    title: "Director of Talent and Workforce Operations",
-    name: "Alexis Amicay",
-    biography: null,
-  },
 ] as const;
