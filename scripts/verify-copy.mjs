@@ -10,6 +10,7 @@ import {
   APP_LINKS,
   APPLICATION_CONTACT,
   CANONICAL_ACTION_LABELS,
+  FEATURED_FOUNDER,
   HELD_LEGAL_ROUTES,
   PAGE_DESCRIPTIONS,
   PUBLIC_ROUTES,
@@ -87,6 +88,35 @@ for (const rule of SITEWIDE_ABSENT) {
   const pass = hits.length === 0;
   if (!pass) failures += 1;
   results.push({ id: rule.id, title: rule.title, route: "*", pass, hits });
+}
+
+// Team section (2026-12-26): one card, the founder's, with no second list or
+// leftover card, and the founder as the only Person in the structured data.
+{
+  const html = decode(fs.readFileSync(pageFile("/about"), "utf8"));
+  const start = html.indexOf('<section id="team"');
+  const section = start < 0 ? "" : html.slice(start, html.indexOf("</section>", start));
+  const texts = (re) => [...section.matchAll(re)].map((m) => m[1].replace(/<[^>]+>/g, "").trim());
+  const count = (re) => (section.match(re) ?? []).length;
+  const people = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .flatMap((m) => JSON.parse(m[1])["@graph"] ?? [])
+    .filter((node) => node["@type"] === "Person")
+    .map((node) => `${node.name}, ${node.jobTitle}`);
+  const found = {
+    lists: count(/<ul\b/g),
+    cards: count(/<li\b/g),
+    names: texts(/<h3\b[^>]*>([\s\S]*?)<\/h3>/g),
+    monograms: texts(/<span aria-hidden="true"[^>]*>([^<]+)<\/span>/g),
+    people,
+  };
+  const { name, title, monogram } = FEATURED_FOUNDER;
+  const expected = { lists: 1, cards: 1, names: [name], monograms: [monogram], people: [`${name}, ${title}`] };
+  const wrong = Object.keys(expected)
+    .filter((key) => JSON.stringify(found[key]) !== JSON.stringify(expected[key]))
+    .map((key) => `${key}: ${JSON.stringify(found[key])}`);
+  const pass = wrong.length === 0;
+  if (!pass) failures += 1;
+  results.push({ id: "T02", title: "team section holds one card, the founder's", route: "/about", pass, wrong });
 }
 
 // Application destination (2026-11-08, online applications on): every
